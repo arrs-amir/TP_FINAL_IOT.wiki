@@ -3,7 +3,7 @@
 # Mini-projet Systèmes Embarqués Biomédicaux 2025
 <!--StartFragment--><html><head></head><body><h1>Mini-projet Systèmes Embarqués Biomédicaux 2025</h1>
 <p>Système de monitoring biomédical basé sur trois cartes <strong>ESP32</strong> et un <strong>Raspberry Pi 4</strong>. Les ESP32 mesurent le pouls, la SpO2 la temperature et le mouvement d'une personne, puis publient les données sur un broker <strong>MQTT</strong>. <strong>Node-RED</strong> les traite et les affiche en temps réel sur un dashboard.</p>
-<p><em>Documentation rédigée par ARRAS AMIR-MEHDI BESSIBES- BAD EDDINE JAID.</em></p></body></html><!--EndFragment-->
+<p><em>Documentation rédigée par ARRAS AMIR-MEHDI BESSIBES- BADR EDDINE JAID.</em></p></body></html><!--EndFragment-->
 </body>
 </html>
 
