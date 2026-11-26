@@ -68,7 +68,7 @@
 
 Le Raspberry Pi 4 héberge le broker MQTT et Node-RED. Le PC 1 l'administre en SSH/HTTP. Deux ESP32 communiquent en Wi-Fi avec le broker : l'ESP32 maître et l'ESP32 autonome (bouton et LED). L'ESP32 capteurs est relié au maître par un bus filaire (I2C, esclave à l'adresse `0x55`) : le maître lit un code d'état sur ce bus et le publie. Le PC 2 contrôle l'ESP32 maître (USB/série). Toutes les données transitent par le broker. Seul le switch LED du dashboard renvoie un message vers un ESP32 (topic `esp32/output`).
 
-![alt](
+(
 <img width="1360" height="1260" alt="schema_mini_projet" src="https://github.com/user-attachments/assets/47db40bd-08bd-44ec-aeae-e8e632ea278d" />
 url)
 
@@ -80,9 +80,9 @@ Schémas réalisés avec Cirkit Designer.
 
 ### 3.1 ESP32 capteurs (MAX30102 + MPU6050)
 
-![alt]
+
 <img width="1852" height="685" alt="image" src="https://github.com/user-attachments/assets/8cc5df0f-6b1e-4504-918c-3d2c8bdbcf59" />
-![alt]
+
 <img width="578" height="638" alt="image" src="https://github.com/user-attachments/assets/3cf9f040-d55d-4bcd-a0b7-e1d00dcffa3f" />
 
 
@@ -95,7 +95,7 @@ Les deux capteurs I2C sont sur deux bus séparés, car l'ESP32 n'a que deux cont
 
 ## 4. Photos réelles du montage
 
-![alt]
+
 <img width="2048" height="1092" alt="WhatsApp Image 2026-11-26 at 5 52 35 PM" src="https://github.com/user-attachments/assets/f10dec48-d680-4458-8185-5bec78652e6d" />
 
 
@@ -107,7 +107,7 @@ Les deux capteurs I2C sont sur deux bus séparés, car l'ESP32 n'a que deux cont
 
 
 <img width="642" height="694" alt="image" src="https://github.com/user-attachments/assets/b3ec754c-d387-472c-9275-aa200a9e8066" />
-![alt]
+
 <img width="667" height="319" alt="image" src="https://github.com/user-attachments/assets/5d056981-ec63-4a49-bcbc-2680a8d5e9b8" />
 
 
