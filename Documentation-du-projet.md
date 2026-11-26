@@ -3,15 +3,7 @@
 <!--StartFragment--><html><head></head><body><h1>Mini-projet Systèmes Embarqués Biomédicaux 2025</h1>
 <p>Système de monitoring biomédical basé sur trois cartes <strong>ESP32</strong> et un <strong>Raspberry Pi 4</strong>. Les ESP32 mesurent le pouls, la SpO2 et le mouvement d'une personne, puis publient les données sur un broker <strong>MQTT</strong>. <strong>Node-RED</strong> les traite et les affiche en temps réel sur un dashboard.</p>
 <h2>Sommaire</h2>
-<ol>
-<li><a href="https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#1-composants-utilis%C3%A9s">Composants utilisés</a></li>
-<li><a href="https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#2-architecture-du-syst%C3%A8me">Architecture du système</a></li>
-<li><a href="https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#3-sch%C3%A9mas-de-branchement">Schémas de branchement</a></li>
-<li><a href="https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#4-photos-r%C3%A9elles-du-montage">Photos réelles du montage</a></li>
-<li><a href="https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#5-raspberry-pi--mqtt-et-node-red">Raspberry Pi : MQTT et Node-RED</a></li>
-<li><a href="https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#6-r%C3%A9sultats--captures-du-dashboard">Résultats : captures du dashboard</a></li>
-<li><a href="https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#7-installation-et-d%C3%A9pannage">Installation et dépannage</a></li>
-</ol>
+
 <hr>
 <h2>1. Composants utilisés</h2>
 <h3>1.1 Cartes</h3>
@@ -25,7 +17,7 @@ ESP32 maître (FireBeetle) | Interroge l'ESP32 capteurs par le bus filaire et pu
 
 
 <hr>
-<p><em>Documentation rédigée par @Flo0zy, novembre 2026.</em></p></body></html><!--EndFragment-->
+<p><em>Documentation rédigée par ARRAS AMIR-MEHDI BESSIBES- BAD EDDINE JAID.</em></p></body></html><!--EndFragment-->
 </body>
 </html># Mini-projet Systèmes Embarqués Biomédicaux 2025
 
@@ -33,13 +25,13 @@ Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Rasp
 
 ## Sommaire
 
-1. [[Composants utilisés](https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#1-composants-utilis%C3%A9s)](#1-composants-utilisés)
-2. [[Architecture du système](https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#2-architecture-du-syst%C3%A8me)](#2-architecture-du-système)
-3. [[Schémas de branchement](https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#3-sch%C3%A9mas-de-branchement)](#3-schémas-de-branchement)
-4. [[Photos réelles du montage](https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#4-photos-r%C3%A9elles-du-montage)](#4-photos-réelles-du-montage)
-5. [[Raspberry Pi : MQTT et Node-RED](https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#5-raspberry-pi--mqtt-et-node-red)](#5-raspberry-pi--mqtt-et-node-red)
-6. [[Résultats : captures du dashboard](https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#6-r%C3%A9sultats--captures-du-dashboard)](#6-résultats--captures-du-dashboard)
-7. [[Installation et dépannage](https://claude.ai/chat/c61160ed-c626-47dd-800c-ff5e23be98e8#7-installation-et-d%C3%A9pannage)](#7-installation-et-dépannage)
+1. [[Composants utilisés]](#1-composants-utilisés)
+2. [[Architecture du système]](#2-architecture-du-système)
+3. [[Schémas de branchement]](#3-schémas-de-branchement)
+4. [[Photos réelles du montage]](#4-photos-réelles-du-montage)
+5. [[Raspberry Pi : MQTT et Node-RED]](#5-raspberry-pi--mqtt-et-node-red)
+6. [[Résultats : captures du dashboard]](#6-résultats--captures-du-dashboard)
+7. [[Installation et dépannage]](#7-installation-et-dépannage)
 
 ---
 
@@ -61,7 +53,7 @@ Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Rasp
 | SSH | `iot@172.18.32.40` |
 | Broker MQTT | `172.18.32.40:1883` |
 | Node-RED | `http://172.18.32.40:1880` |
-| Dashboard | `http://172.18.32.40:1880/dashboard/esp32` |
+
 
 ### 1.2 Capteurs et périphériques
 
@@ -72,7 +64,7 @@ Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Rasp
 | Bouton poussoir | Appui, utilisé pour l'historique des mesures | GPIO | - |
 | LED de la carte | Commandée depuis le dashboard (switch) | GPIO 4 | - |
 
-> **Note :** le capteur DHT11 (température et humidité) a été retiré du projet. Sa broche (25) sert maintenant de SDA au MAX30102.
+
 
 ### 1.3 Logiciels
 
@@ -86,13 +78,15 @@ Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Rasp
 
 ---
 
-## 2. [Architecture du système](https://claude.ai/chat/images/schema_mini_projet.png)
+## 2. [Architecture du système]
 
 ![Architecture du système](images/schema_mini_projet.png)
 
 Le Raspberry Pi 4 héberge le broker MQTT et Node-RED. Le PC 1 l'administre en SSH/HTTP. Deux ESP32 communiquent en Wi-Fi avec le broker : l'ESP32 maître et l'ESP32 autonome (bouton et LED). L'ESP32 capteurs est relié au maître par un bus filaire (I2C, esclave à l'adresse `0x55`) : le maître lit un code d'état sur ce bus et le publie. Le PC 2 contrôle l'ESP32 maître (USB/série). Toutes les données transitent par le broker. Seul le switch LED du dashboard renvoie un message vers un ESP32 (topic `esp32/output`).
 
-![[Flux de données](https://claude.ai/chat/images/architecture_flux.png)](images/architecture_flux.png)
+![alt](
+<img width="1360" height="1260" alt="schema_mini_projet" src="https://github.com/user-attachments/assets/47db40bd-08bd-44ec-aeae-e8e632ea278d" />
+url)
 
 ---
 
