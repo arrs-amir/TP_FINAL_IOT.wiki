@@ -2,28 +2,13 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Mini-projet Systèmes Embarqués Biomédicaux 2025</h1>
 <p>Système de monitoring biomédical basé sur trois cartes <strong>ESP32</strong> et un <strong>Raspberry Pi 4</strong>. Les ESP32 mesurent le pouls, la SpO2 et le mouvement d'une personne, puis publient les données sur un broker <strong>MQTT</strong>. <strong>Node-RED</strong> les traite et les affiche en temps réel sur un dashboard.</p>
-<h2>Sommaire</h2>
-
-<hr>
-<h2>1. Composants utilisés</h2>
-<h3>1.1 Cartes</h3>
-
-Composant | Rôle | Adresse MAC
--- | -- | --
-Raspberry Pi 4 | Broker MQTT, Node-RED, dashboard | 88:a2:9e:3d:8f:27
-ESP32 autonome (FireBeetle) | Bouton poussoir et LED | 24:DC:C3:14:33:6C
-ESP32 capteurs (FireBeetle) | Mesure du pouls, de la SpO2 et du mouvement | ec:62:60:5a:86:40
-ESP32 maître (FireBeetle) | Interroge l'ESP32 capteurs par le bus filaire et publie l'état du branchement | 24:DC:C3:14:38:24
-
-
-<hr>
 <p><em>Documentation rédigée par ARRAS AMIR-MEHDI BESSIBES- BAD EDDINE JAID.</em></p></body></html><!--EndFragment-->
 </body>
 </html># Mini-projet Systèmes Embarqués Biomédicaux 2025
 
 Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Raspberry Pi 4**. Les ESP32 mesurent le pouls, la SpO2 et le mouvement d'une personne, puis publient les données sur un broker **MQTT**. **Node-RED** les traite et les affiche en temps réel sur un dashboard.
+<h2>Sommaire</h2>
 
-## Sommaire
 
 1. [[Composants utilisés]](#1-composants-utilisés)
 2. [[Architecture du système]](#2-architecture-du-système)
@@ -80,7 +65,6 @@ Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Rasp
 
 ## 2. [Architecture du système]
 
-![Architecture du système](images/schema_mini_projet.png)
 
 Le Raspberry Pi 4 héberge le broker MQTT et Node-RED. Le PC 1 l'administre en SSH/HTTP. Deux ESP32 communiquent en Wi-Fi avec le broker : l'ESP32 maître et l'ESP32 autonome (bouton et LED). L'ESP32 capteurs est relié au maître par un bus filaire (I2C, esclave à l'adresse `0x55`) : le maître lit un code d'état sur ce bus et le publie. Le PC 2 contrôle l'ESP32 maître (USB/série). Toutes les données transitent par le broker. Seul le switch LED du dashboard renvoie un message vers un ESP32 (topic `esp32/output`).
 
@@ -96,7 +80,10 @@ Schémas réalisés avec Cirkit Designer.
 
 ### 3.1 ESP32 capteurs (MAX30102 + MPU6050)
 
-![[Branchement ESP32 capteurs](https://claude.ai/chat/images/cablage_esp32_capteurs.png)](images/cablage_esp32_capteurs.png)
+![alt]
+<img width="1852" height="685" alt="image" src="https://github.com/user-attachments/assets/8cc5df0f-6b1e-4504-918c-3d2c8bdbcf59" />
+![alt]
+<img width="578" height="638" alt="image" src="https://github.com/user-attachments/assets/3cf9f040-d55d-4bcd-a0b7-e1d00dcffa3f" />
 
 | Composant | Bus | Pins ESP32 | Adresse I2C |
 |---|---|---|---|
