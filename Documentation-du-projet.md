@@ -106,7 +106,7 @@ Les deux capteurs I2C sont sur deux bus séparés, car l'ESP32 n'a que deux cont
 
 ### 5.1 Schéma des flux Node-RED
 
-![[Flux Node-RED]
+
 <img width="642" height="694" alt="image" src="https://github.com/user-attachments/assets/b3ec754c-d387-472c-9275-aa200a9e8066" />
 ![alt]
 <img width="667" height="319" alt="image" src="https://github.com/user-attachments/assets/5d056981-ec63-4a49-bcbc-2680a8d5e9b8" />
