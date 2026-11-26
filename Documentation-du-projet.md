@@ -78,7 +78,7 @@ url)
 
 Schémas réalisés avec Cirkit Designer.
 
-### 3.1 ESP32 capteurs (MAX30102 + MPU6050)
+### 3.1 ESP32 capteurs (MAX30102 + MPU6050 + DHT11)
 
 
 <img width="1852" height="685" alt="image" src="https://github.com/user-attachments/assets/8cc5df0f-6b1e-4504-918c-3d2c8bdbcf59" />
