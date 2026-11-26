@@ -16,8 +16,6 @@ Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Rasp
 4. [[Photos réelles du montage]](#4-photos-réelles-du-montage)
 5. [[Raspberry Pi : MQTT et Node-RED]](#5-raspberry-pi--mqtt-et-node-red)
 6. [[Résultats : captures du dashboard]](#6-résultats--captures-du-dashboard)
-7. [[Installation et dépannage]](#7-installation-et-dépannage)
-
 ---
 
 ## 1. Composants utilisés
@@ -170,56 +168,32 @@ Dashboard : `http://172.18.32.40:1880/dashboard/esp32` (page unique « ESP32 Mon
 |---|---|
 | Cardio : MAX30102 | Alerte pouls (vert / rouge), jauge fréquence cardiaque (0 à 200 bpm), jauge SpO2 (80 à 100 %), courbe pouls, SpO2 et température |
 | Mouvement : MPU6050 | Courbe accélération X, Y, Z (-20 à 20 m/s²) |
+| Temp&Humid DHT11 | les courbes de temperature et humidity |
 | Répartition | Camembert zones cardiaques, anneau qualité SpO2, camembert activité |
 | Commandes et état | Switch LED de la carte, température de la carte, état du branchement |
 | Historique des mesures | Compteur d'enregistrements et tableau des snapshots |
 
-![[Vue d'ensemble du dashboard](https://claude.ai/chat/images/dashboard_vue_generale.png)](images/dashboard_vue_generale.png)
-*Vue d'ensemble.*
 
-![[Cardio](https://claude.ai/chat/images/dashboard_cardio.png)](images/dashboard_cardio.png)
+
+<img width="1914" height="743" alt="image" src="https://github.com/user-attachments/assets/bbfdb032-d9ef-4dd1-a885-7ee0321c151a" />
+
 *Groupe Cardio : alerte, jauges et courbes.*
+<img width="1906" height="371" alt="image" src="https://github.com/user-attachments/assets/5e950af2-f3ae-4cc2-8af4-daa3fc791a98" />
 
-![[Mouvement](https://claude.ai/chat/images/dashboard_mouvement.png)](images/dashboard_mouvement.png)
-*Groupe Mouvement : accélération X, Y, Z.*
 
-![[Répartition](https://claude.ai/chat/images/dashboard_repartition.png)](images/dashboard_repartition.png)
-*Camemberts : zones cardiaques, qualité SpO2, activité.*
 
-![[Historique](https://claude.ai/chat/images/dashboard_historique.png)](images/dashboard_historique.png)
+
+<img width="1901" height="556" alt="image" src="https://github.com/user-attachments/assets/d9281b7b-9d45-4152-b20c-08eedefad130" />
+
+
+<img width="1911" height="482" alt="image" src="https://github.com/user-attachments/assets/f5173771-113d-44bf-8e78-1c0990e4a117" />
+
 *Historique des mesures : un clic ajoute une ligne, un maintien de 3 s vide le tableau.*
 
-Le tableau d'historique contient l'heure, le pouls, la SpO2, la température de la carte, l'accélération X, Y, Z et l'état du branchement. `--` dans une case signifie qu'aucune valeur n'a été reçue pour ce capteur depuis le démarrage de Node-RED.
 
-> Le pouls et la SpO2 n'arrivent qu'avec le doigt posé à plat sur le capteur, sans bouger, pendant 15 à 20 s.
 
 ---
 
-## 7. Installation et dépannage
 
-### Importer le flux Node-RED
 
-Le flux de référence est `flow-complet.json`. Il s'importe **toujours par fichier**, jamais par copier-coller du texte.
 
-1. Supprimer l'onglet du flux existant, puis **Déployer**.
-2. ☰ → **Importer** → sélectionner un fichier à importer → `flow-complet.json`.
-3. Choisir **Remplacer** si Node-RED le demande, puis **Déployer**.
-4. Ouvrir `/dashboard/esp32` et recharger avec Ctrl + F5.
-
-Pour sauvegarder la version qui marche : ☰ → **Exporter** → **Tous les flux**.
-
-### Dépannage
-
-| Symptôme | Solution |
-|---|---|
-| « MAX init fail! » en boucle | MAX30102 sur 25/26, DHT11 retiré de la pin 25 |
-| Pouls ou SpO2 absents | Doigt à plat 15 à 20 s : à 0, rien n'est publié |
-| `mqtt in` « déconnecté » | Broker `172.18.32.40`, pas `localhost` |
-| Nœuds invalides ou manquants après import | Supprimer les anciens `ui-page` et `ui-group`, importer avec Remplacer |
-| `SyntaxError` dans une function | Importer le fichier, pas son texte copié (`l.hr` devient un lien) |
-| Historique vide ou qui ne se vide pas | Le `up` arrive en retard et `down` se répète : régler `HOLD_MS` |
-| Code Master cassé | `Wire.read` suivi d'un lien doit s'écrire `Wire.read()` |
-
----
-
-*Documentation rédigée par @Flo0zy, novembre 2026.*
