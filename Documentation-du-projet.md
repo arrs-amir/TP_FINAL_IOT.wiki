@@ -46,6 +46,7 @@ Système de monitoring biomédical basé sur trois cartes **ESP32** et un **Rasp
 |---|---|---|---|
 | MAX30102 (DFRobot) | Pouls (bpm), SpO2 (%), température de la carte | I2C (bus 2) | `0x57` |
 | MPU6050 | Accélération (m/s²) et vitesse angulaire (rad/s) | I2C (bus 0) | `0x68` |
+| DHT11 | Temperature et Humidity | I2C (bus 0) |- |
 | Bouton poussoir | Appui, utilisé pour l'historique des mesures | GPIO | - |
 | LED de la carte | Commandée depuis le dashboard (switch) | GPIO 4 | - |
 
@@ -85,37 +86,19 @@ Schémas réalisés avec Cirkit Designer.
 ![alt]
 <img width="578" height="638" alt="image" src="https://github.com/user-attachments/assets/3cf9f040-d55d-4bcd-a0b7-e1d00dcffa3f" />
 
-| Composant | Bus | Pins ESP32 | Adresse I2C |
-|---|---|---|---|
-| MPU6050 | `Wire` (bus 0) | SDA 21, SCL 22 | `0x68` |
-| MAX30102 (DFRobot) | `I2C_2 = TwoWire(1)` | SDA 25, SCL 26, 100 kHz | `0x57` |
-| LED de la carte | GPIO | 4 | - |
-| Alimentation capteurs | - | 3.3 V et GND | - |
+
 
 Les deux capteurs I2C sont sur deux bus séparés, car l'ESP32 n'a que deux contrôleurs I2C.
 
-### 3.2 ESP32 maître
 
-![[Branchement ESP32 maître](https://claude.ai/chat/images/cablage_esp32_master.png)](images/cablage_esp32_master.png)
-
-Le maître lit 1 octet toutes les 2 s sur l'esclave I2C `0x55` (l'ESP32 capteurs), puis publie le code et sa description.
-
-### 3.3 ESP32 autonome (bouton et LED)
-
-![[Branchement ESP32 autonome](https://claude.ai/chat/images/cablage_esp32_bouton.png)](images/cablage_esp32_bouton.png)
 
 ---
 
 ## 4. Photos réelles du montage
 
-![[Montage réel : ESP32 capteurs](https://claude.ai/chat/images/photo_esp32_capteurs.jpg)](images/photo_esp32_capteurs.jpg)
-*ESP32 capteurs avec MAX30102 et MPU6050.*
+![alt]
+<img width="2048" height="1092" alt="WhatsApp Image 2026-11-26 at 5 52 35 PM" src="https://github.com/user-attachments/assets/f10dec48-d680-4458-8185-5bec78652e6d" />
 
-![[Montage réel : ESP32 maître](https://claude.ai/chat/images/photo_esp32_master.jpg)](images/photo_esp32_master.jpg)
-*ESP32 maître et liaison filaire avec l'ESP32 capteurs.*
-
-![[Montage réel : ESP32 autonome](https://claude.ai/chat/images/photo_esp32_bouton.jpg)](images/photo_esp32_bouton.jpg)
-*ESP32 autonome avec bouton et LED.*
 
 ---
 
